@@ -1,0 +1,51 @@
+import javax.inject.Inject
+
+plugins { id 'com.android.application' }
+
+def env = { k -> System.getenv(k) ?: null }
+
+android {
+    namespace 'com.ptaeho.ggulhole'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ptaeho.ggulhole'
+        minSdk 24
+        targetSdk 35
+        versionCode((env('VERSION_CODE') ?: '1') as int)
+        versionName(env('VERSION_NAME') ?: '1.0.0')
+    }
+    signingConfigs {
+        release {
+            if (env('KEYSTORE_FILE')) { // GitHub Secrets에 등록한 실제 키
+                storeFile file(env('KEYSTORE_FILE'))
+                storePassword env('KEYSTORE_PASSWORD')
+                keyAlias env('KEY_ALIAS')
+                keyPassword env('KEY_PASSWORD') ?: env('KEYSTORE_PASSWORD')
+            } else { // 공개된 테스트 키 (안드로이드 디버그 키의 표준 값, 비밀 아님)
+                storeFile rootProject.file('test.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+// 저장소 맨 위의 웹 게임 파일을 빌드할 때 앱 안에 넣음 (게임 코드는 한 벌만 관리)
+abstract class CopyGame extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getGame()
+    @Internal abstract DirectoryProperty getRoot()
+    @OutputDirectory abstract DirectoryProperty getOut()
+    @Inject abstract FileSystemOperations getFs()
+    @TaskAction void run() {
+        fs.sync { from(root) { include 'index.html', '*.js', 'fonts/**', 'icons/**', 'manifest.webmanifest'; exclude 'sw.js' }; into out.dir('www') }
+    }
+}
+def copyGame = tasks.register('copyGame', CopyGame) {
+    def web = rootProject.layout.projectDirectory.dir('..')
+    root = web
+    game.from(fileTree(web) { include 'index.html', '*.js', 'fonts/**', 'icons/**', 'manifest.webmanifest' })
+}
+androidComponents { onVariants(selector().all()) { v -> v.sources.assets.addGeneratedSourceDirectory(copyGame) { it.out } } }
