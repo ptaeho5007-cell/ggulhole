@@ -106,6 +106,21 @@ h1,h2,p{margin:0;font-weight:400}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font-size:22px;background:var(--bg);z-index:20;padding:20px}
 #load h1{font-size:76px;line-height:1.1;text-shadow:0 5px 0 var(--ink)}
 @media(max-height:620px){#home h1{font-size:54px;margin-top:0}.btn.go{min-height:56px}.g img{width:36px;height:36px}}
+/* 펼친 폴드·태블릿 */
+@media(min-width:700px) and (min-height:600px){.col{max-width:580px}.box{max-width:440px}}
+/* 가로로 눕힌 폰: 좌우로 나눠 배치 */
+@media(orientation:landscape) and (max-height:520px){
+.scr{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.col{max-width:760px}
+#home .col{max-width:none}#home.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:center}
+#home .top{grid-column:1/-1}#home>.gap{display:none}#home h1{font-size:min(20vh,11vw);margin:0}#home .menu{gap:8px;align-self:end}
+#home .row3 .btn{min-height:0;padding:7px 4px 11px}.btn{min-height:46px}.btn.go{min-height:54px;font-size:22px}
+#modal{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.box{max-width:680px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:14px 18px;align-items:center;border-radius:26px}
+.box h2,.box>p{grid-column:1/-1}.box h2{font-size:26px}.box .g img{width:42px;height:42px}.box .g{min-width:62px}.big{font-size:42px}.box .goals:last-child,.box .big:last-child{grid-column:1/-1}
+#hud .col{max-width:none}#hud .goals{justify-content:flex-start;width:150px}#hud .bossbar{width:min(300px,38vw)}
+.bs{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:0;flex-direction:column;gap:9px}.bs button{width:56px;height:56px}
+#combo{top:18%}#hint{bottom:14%}#toast{bottom:var(--sb)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="gl" aria-label="게임 화면"></canvas>

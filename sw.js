@@ -1,5 +1,5 @@
 // 오프라인 실행용 서비스워커. 게임 파일을 고치면 VERSION도 바꿔야 새 버전이 배포됩니다.
-const VERSION = '5ec9df3eb7';
+const VERSION = '4f8dd6ca9f';
 const PREFIX = 'ggulhole-', CACHE = PREFIX + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './2026-12-25-three.min.js', './2026-12-25-logic.js', './2026-12-25-models.js', './2026-12-25-game.js',
   './fonts/jua-korean-400-normal.woff2', './fonts/jua-latin-400-normal.woff2',
