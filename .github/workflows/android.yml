@@ -18,8 +18,10 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14.3' }
-      - name: 버전 정하기 (첫 실행이 1.0.0, 이후 1.0.1, 1.0.2 …)
-        run: echo "VERSION_NAME=1.0.$((GITHUB_RUN_NUMBER - 1))" >> "$GITHUB_ENV"
+      - name: 버전 정하기 (android/VERSION, 없으면 1.0.N)
+        run: |
+          # android/VERSION 파일이 있으면 그 버전(예: 1.1.0)으로, 없으면 예전처럼 1.0.N
+          if [ -f android/VERSION ]; then echo "VERSION_NAME=$(tr -d '[:space:]' < android/VERSION)" >> "$GITHUB_ENV"; else echo "VERSION_NAME=1.0.$((GITHUB_RUN_NUMBER - 1))" >> "$GITHUB_ENV"; fi
       - name: 서명 키 준비 (Secrets가 없으면 테스트 키 사용)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
